@@ -32,7 +32,7 @@ cask "golang-diff" do
     skip "Auto-generated on release."
   end
 
-  binary "golang-diff"
+  binary "diff", target: "golang-diff"
 
   # No zap stanza required
 
