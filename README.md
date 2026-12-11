@@ -1,22 +1,48 @@
-# arran4 Tap
+# Arran's Homebrew tap
 
-## How do I install these formulae?
+Install and update applications developed by Arran Ubels on macOS and Linux using [Homebrew](https://brew.sh/). This tap is available for anyone to use, including for personal and development environments.
 
-`brew install arran4/tap/<formula>`
+## Add the tap
 
-Or `brew tap arran4/tap` and then `brew install <formula>`.
+```sh
+brew tap arran4/tap
+```
 
-Or, in a `brew bundle` `Brewfile`:
+Browse [available casks](Casks/) and [formulas](Formula/).
+
+## Install
+
+Most current packages are binary casks. For example:
+
+```sh
+brew install --cask arran4/tap/pull-packager
+brew install --cask arran4/tap/g2
+brew install --cask arran4/tap/gosubc
+```
+
+For formulas, use `brew install arran4/tap/<formula>`. You can also use a Brewfile:
 
 ```ruby
 tap "arran4/tap"
-brew "<formula>"
+cask "arran4/tap/pull-packager"
 ```
 
-## Documentation
+Run `brew bundle` in the directory containing the Brewfile. Platform availability depends on the application.
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+## Update or remove
 
-## Package updates
+```sh
+brew update
+brew upgrade --cask pull-packager
+brew uninstall --cask pull-packager
+```
 
-[Pull Packager](https://arran4.github.io/pull-packager/) retrieves upstream package definitions daily at 19:00 UTC or on manual dispatch. Candidate packages are tested before publishing; changed packages create a release with notes. Added or updated formulas and casks are tested on main pushes and PRs. Install Pull Packager with `brew install --cask arran4/tap/pull-packager`.
+After removing the tap's packages, run `brew untap arran4/tap` to remove the tap.
+
+## Package updates and support
+
+See [package update releases](https://github.com/arran4/homebrew-tap/releases) and [application repositories](https://arran4.github.io/). Report application problems upstream and packaging problems in [this repository's issues](https://github.com/arran4/homebrew-tap/issues). See [Homebrew documentation](https://docs.brew.sh/) for more commands.
+
+## Maintainers
+
+[Pull Packager](https://arran4.github.io/pull-packager/) retrieves trusted upstream definitions daily or on manual dispatch. Candidate files are tested before publishing; package changes on main and PRs also run installation tests. Some older casks still use upstream GoReleaser publication.
