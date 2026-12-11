@@ -1,0 +1,60 @@
+name: Test changed packages
+on:
+  push:
+    branches: [main]
+    paths: ['Casks/*.rb', 'Formula/*.rb', '.github/workflows/package-tests.yml']
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+    paths: ['Casks/*.rb', 'Formula/*.rb', '.github/workflows/package-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select changed packages
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/changed"
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            git ls-files -z -- 'Casks/*.rb' 'Formula/*.rb' > "$RUNNER_TEMP/files"
+          else
+            git diff --name-only --diff-filter=ACMR -z "$BASE" HEAD -- 'Casks/*.rb' 'Formula/*.rb' > "$RUNNER_TEMP/files"
+          fi
+          while IFS= read -r -d '' f; do
+            [[ -f "$f" && ! -L "$f" ]]
+            mkdir -p "$RUNNER_TEMP/changed/$(dirname "$f")"
+            cp -- "$f" "$RUNNER_TEMP/changed/$f"
+          done < "$RUNNER_TEMP/files"
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Install and test changed recipes
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew tap arran4/tap
+          tap="$(brew --repo arran4/tap)"
+          while IFS= read -r -d '' f; do
+            relative="${f#"$RUNNER_TEMP/changed/"}"
+            name="$(basename "$f" .rb)"
+            ruby -c "$f"
+            mkdir -p "$tap/$(dirname "$relative")"
+            cp -- "$f" "$tap/$relative"
+            case "$relative" in
+              Casks/*) brew install --cask "arran4/tap/$name";;
+              Formula/*) brew install --formula "arran4/tap/$name";;
+            esac
+            if [[ "$name" == pull-packager ]]; then pull-packager help; fi
+          done < <(find "$RUNNER_TEMP/changed" -type f -name '*.rb' -print0)

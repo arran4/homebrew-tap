@@ -17,6 +17,6 @@ brew "<formula>"
 
 `brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
 
-## Pull Packager pilot
+## Package updates
 
-The daily (19:00 UTC, 05:00 AEST / 06:00 AEDT) and manual receiver retrieves the Pull Packager cask, tests installation on Linux/macOS, and publishes only that file after success. Other casks are untouched. Changed packages create a GitHub Release with notes. No change means no release. The temporary publish step will move to the shared Action once released. Install after the pilot succeeds: `brew install --cask arran4/tap/pull-packager`.
+[Pull Packager](https://arran4.github.io/pull-packager/) retrieves upstream package definitions daily at 19:00 UTC or on manual dispatch. Candidate packages are tested before publishing; changed packages create a release with notes. Added or updated formulas and casks are tested on main pushes and PRs. Install Pull Packager with `brew install --cask arran4/tap/pull-packager`.
