@@ -1,0 +1,4 @@
+Pull Packager receiver configuration. List trusted producer repositories, one per line.
+The workflow selects the package target. Documentation: https://github.com/arran4/pull-packager#readme
+-- sources.txt --
+arran4/pull-packager
