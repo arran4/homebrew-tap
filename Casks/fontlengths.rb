@@ -32,7 +32,7 @@ cask "fontlengths" do
     skip "Auto-generated on release."
   end
 
-  binary "fontlengths"
+  binary "generate-font-length"
 
   # No zap stanza required
 

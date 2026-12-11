@@ -31,7 +31,7 @@ cask "go-playerctl" do
     skip "Auto-generated on release."
   end
 
-  binary "go-playerctl"
+  binary "goplayerctl"
 
   zap :not_required
 end
