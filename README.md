@@ -1,5 +1,7 @@
 # Arran's Homebrew tap
 
+[Browse the searchable package catalogue](https://arran4.github.io/homebrew-tap/) once Pages has deployed. The catalogue links to the package definitions and native installation commands.
+
 Install and update applications developed by Arran Ubels on macOS and Linux using [Homebrew](https://brew.sh/). This tap is available for anyone to use, including for personal and development environments.
 
 ## Add the tap
@@ -46,3 +48,7 @@ See [package update releases](https://github.com/arran4/homebrew-tap/releases) a
 ## Maintainers
 
 [Pull Packager](https://arran4.github.io/pull-packager/) retrieves trusted upstream definitions daily or on manual dispatch. Candidate files are tested before publishing; package changes on main and PRs also run installation tests. Some older casks still use upstream GoReleaser publication.
+
+### Catalogue maintenance
+
+Enable Settings → Pages → Source: GitHub Actions. The catalogue workflow builds PR previews and deploys only from main, with a daily refresh. It follows the latest verified release of [the site action](https://github.com/arran4/homebrew-site-action).
