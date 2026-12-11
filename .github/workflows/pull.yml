@@ -19,12 +19,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: arran4/pull-packager@v0.0.9
+      - uses: arran4/pull-packager@latest
         with:
           mode: pull
           publish-mode: stage
           target: homebrew
-          version: v0.0.9
       - name: Validate pilot candidate
         run: |
           test -s candidate/Casks/pull-packager.rb
@@ -65,7 +64,7 @@ jobs:
         with:
           name: candidate
           path: candidate
-      - uses: arran4/pull-packager@v0.0.9
+      - uses: arran4/pull-packager@latest
         with:
           mode: publish
           target: homebrew
