@@ -1,0 +1,56 @@
+# Generated using:
+# https://arran4.github.io/blog/post/2026/043-canonical-github-actions-ci-cd-super-reference/
+# Separate from reusable package verification: only checked-in repository
+# recipes are eligible for Pages, never staged candidate artifacts.
+name: Package catalogue
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+  workflow_dispatch:
+  schedule:
+    # Automated pull-packager commits using GITHUB_TOKEN may not trigger pushes.
+    - cron: '30 22 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('catalogue-pr-{0}', github.event.pull_request.number) || format('catalogue-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: arran4/homebrew-site-action@latest
+      - name: Verify catalogue output
+        run: |
+          test -s public/index.html
+          test -s public/packages.json
+          test -s public/sitemap.xml
+          jq -e 'if type == "array" then true elif type == "object" then (.packages | type == "array") else false end' public/packages.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-preview
+          path: public
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: public
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
