@@ -6,9 +6,6 @@ name: Package catalogue
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize]
   workflow_dispatch:
   schedule:
     # Automated pull-packager commits using GITHUB_TOKEN may not trigger pushes.
@@ -16,8 +13,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('catalogue-pr-{0}', github.event.pull_request.number) || format('catalogue-{0}', github.ref) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ format('catalogue-{0}', github.ref) }}
+  cancel-in-progress: false
 jobs:
   build:
     if: ${{ !github.event.repository.private }}
