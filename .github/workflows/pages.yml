@@ -10,8 +10,12 @@ on:
     branches: [main]
     types: [opened, synchronize]
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Pull Homebrew packages']
+    branches: [main]
+    types: [completed]
   schedule:
-    # Automated pull-packager commits using GITHUB_TOKEN may not trigger pushes.
+    # Daily fallback also picks up newly released generators and upstream changes.
     - cron: '30 22 * * *'
 permissions:
   contents: read
@@ -20,7 +24,14 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
-    if: ${{ !github.event.repository.private }}
+    # workflow_run uses the current default-branch commit, never candidate artifacts.
+    if: >-
+      ${{ !github.event.repository.private &&
+          (github.event_name != 'workflow_run' ||
+           (github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.head_repository.full_name == github.repository &&
+            github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+            contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event))) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
