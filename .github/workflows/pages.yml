@@ -37,7 +37,39 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      # Prefer published binaries. An empty legacy release can still be built
+      # from its exact numbered tag; do not fall back on checksum or download errors.
+      - name: Resolve catalogue generator release
+        id: generator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release="$(gh release view --repo arran4/homebrew-site-action --json tagName,assets)"
+          tag="$(jq -er '.tagName' <<< "$release")"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+          if jq -e '.assets | length == 0' <<< "$release" >/dev/null; then
+            echo "::warning::Generator release $tag has no assets; building its tagged source"
+            git clone --depth 1 --branch "$tag" https://github.com/arran4/homebrew-site-action.git "$RUNNER_TEMP/catalogue-generator-src"
+            echo "binary=$RUNNER_TEMP/catalogue-generator" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-go@v7
+        if: steps.generator.outputs.binary != ''
+        with:
+          go-version-file: ${{ runner.temp }}/catalogue-generator-src/go.mod
+          cache: false
+      - name: Build generator from tagged source
+        if: steps.generator.outputs.binary != ''
+        working-directory: ${{ runner.temp }}/catalogue-generator-src
+        env:
+          CGO_ENABLED: '0'
+          BINARY: ${{ steps.generator.outputs.binary }}
+        run: go build -trimpath -o "$BINARY" .
       - uses: arran4/homebrew-site-action@latest
+        with:
+          version: ${{ steps.generator.outputs.version }}
+          binary-path: ${{ steps.generator.outputs.binary }}
       - name: Verify catalogue output
         run: |
           test -s public/index.html
