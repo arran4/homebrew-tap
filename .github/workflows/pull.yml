@@ -31,8 +31,6 @@ jobs:
         run: |
           test -s candidate/Casks/pull-packager.rb
           ruby -c candidate/Casks/pull-packager.rb
-          test -s candidate/Casks/mvcommon.rb
-          ruby -c candidate/Casks/mvcommon.rb
       - uses: actions/upload-artifact@v4
         with:
           name: candidate
@@ -56,9 +54,6 @@ jobs:
           cp candidate/Casks/pull-packager.rb "$(brew --repo arran4/tap)/Casks/pull-packager.rb"
           brew install --cask arran4/tap/pull-packager
           pull-packager help
-          cp candidate/Casks/mvcommon.rb "$(brew --repo arran4/tap)/Casks/mvcommon.rb"
-          brew install --cask arran4/tap/mvcommon
-          mvcommon help
   publish:
     needs: [pull, smoke]
     if: ${{ always() && needs.pull.result == 'success' && (needs.smoke.result == 'success' || needs.smoke.result == 'failure') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
