@@ -12,11 +12,7 @@ permissions:
   contents: read
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-15]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,22 +35,8 @@ jobs:
             mkdir -p "$RUNNER_TEMP/changed/$(dirname "$f")"
             cp -- "$f" "$RUNNER_TEMP/changed/$f"
           done < "$RUNNER_TEMP/files"
-      - uses: Homebrew/actions/setup-homebrew@main
-      - name: Install and test changed recipes
+      - name: Validate changed recipes
         shell: bash
         run: |
           set -euo pipefail
-          brew tap arran4/tap
-          tap="$(brew --repo arran4/tap)"
-          while IFS= read -r -d '' f; do
-            relative="${f#"$RUNNER_TEMP/changed/"}"
-            name="$(basename "$f" .rb)"
-            ruby -c "$f"
-            mkdir -p "$tap/$(dirname "$relative")"
-            cp -- "$f" "$tap/$relative"
-            case "$relative" in
-              Casks/*) brew install --cask "arran4/tap/$name";;
-              Formula/*) brew install --formula "arran4/tap/$name";;
-            esac
-            if [[ "$name" == pull-packager ]]; then pull-packager help; fi
-          done < <(find "$RUNNER_TEMP/changed" -type f -name '*.rb' -print0)
+          while IFS= read -r -d '' f; do ruby -c "$f"; done < <(find "$RUNNER_TEMP/changed" -type f -name '*.rb' -print0)

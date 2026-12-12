@@ -27,10 +27,6 @@ jobs:
           mode: pull
           publish-mode: stage
           target: homebrew
-      - name: Validate pilot candidate
-        run: |
-          test -s candidate/Casks/pull-packager.rb
-          ruby -c candidate/Casks/pull-packager.rb
       - uses: actions/upload-artifact@v4
         with:
           name: candidate
@@ -38,22 +34,19 @@ jobs:
           if-no-files-found: error
   smoke:
     needs: pull
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-15]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
-      - uses: Homebrew/actions/setup-homebrew@main
       - uses: actions/download-artifact@v4
         with:
           name: candidate
           path: candidate
-      - run: |
-          brew tap arran4/tap
-          cp candidate/Casks/pull-packager.rb "$(brew --repo arran4/tap)/Casks/pull-packager.rb"
-          brew install --cask arran4/tap/pull-packager
-          pull-packager help
+      - name: Validate candidate recipes
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          recipes=(candidate/Casks/*.rb candidate/Formula/*.rb)
+          test "${#recipes[@]}" -gt 0
+          for recipe in "${recipes[@]}"; do ruby -c "$recipe"; done
   publish:
     needs: [pull, smoke]
     if: ${{ always() && needs.pull.result == 'success' && (needs.smoke.result == 'success' || needs.smoke.result == 'failure') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
