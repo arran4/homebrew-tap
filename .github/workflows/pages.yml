@@ -6,9 +6,6 @@ name: Package catalogue
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize]
   workflow_dispatch:
   workflow_run:
     workflows: ['Pull Homebrew packages']
@@ -20,8 +17,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('catalogue-pr-{0}', github.event.pull_request.number) || format('catalogue-{0}', github.ref) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ format('catalogue-{0}', github.ref) }}
+  cancel-in-progress: false
 jobs:
   build:
     # workflow_run uses the current default-branch commit, never candidate artifacts.

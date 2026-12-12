@@ -1,7 +1,8 @@
 Pull Packager receiver configuration. List trusted producer repositories, one per line.
 The workflow selects the package target. Documentation: https://github.com/arran4/pull-packager#readme
--- sources.txt --
+-- github-sources.txt --
 arran4/pull-packager
+arran4/mvcommon
 arran4/flutter_google_datastore
 arran4/mlocate_explorer
 arran4/lemmy_notify
