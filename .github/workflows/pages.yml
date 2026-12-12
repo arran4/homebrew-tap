@@ -7,8 +7,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Pull Homebrew packages']
+    branches: [main]
+    types: [completed]
   schedule:
-    # Automated pull-packager commits using GITHUB_TOKEN may not trigger pushes.
+    # Daily fallback also picks up newly released generators and upstream changes.
     - cron: '30 22 * * *'
 permissions:
   contents: read
@@ -17,13 +21,52 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: ${{ !github.event.repository.private }}
+    # workflow_run uses the current default-branch commit, never candidate artifacts.
+    if: >-
+      ${{ !github.event.repository.private &&
+          (github.event_name != 'workflow_run' ||
+           (github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.head_repository.full_name == github.repository &&
+            github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+            contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event))) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      # Prefer published binaries. An empty legacy release can still be built
+      # from its exact numbered tag; do not fall back on checksum or download errors.
+      - name: Resolve catalogue generator release
+        id: generator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release="$(gh release view --repo arran4/homebrew-site-action --json tagName,assets)"
+          tag="$(jq -er '.tagName' <<< "$release")"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+          if jq -e '.assets | length == 0' <<< "$release" >/dev/null; then
+            echo "::warning::Generator release $tag has no assets; building its tagged source"
+            git clone --depth 1 --branch "$tag" https://github.com/arran4/homebrew-site-action.git "$RUNNER_TEMP/catalogue-generator-src"
+            echo "binary=$RUNNER_TEMP/catalogue-generator" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-go@v7
+        if: steps.generator.outputs.binary != ''
+        with:
+          go-version-file: ${{ runner.temp }}/catalogue-generator-src/go.mod
+          cache: false
+      - name: Build generator from tagged source
+        if: steps.generator.outputs.binary != ''
+        working-directory: ${{ runner.temp }}/catalogue-generator-src
+        env:
+          CGO_ENABLED: '0'
+          BINARY: ${{ steps.generator.outputs.binary }}
+        run: go build -trimpath -o "$BINARY" .
       - uses: arran4/homebrew-site-action@latest
+        with:
+          version: ${{ steps.generator.outputs.version }}
+          binary-path: ${{ steps.generator.outputs.binary }}
       - name: Verify catalogue output
         run: |
           test -s public/index.html

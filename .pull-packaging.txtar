@@ -3,3 +3,7 @@ The workflow selects the package target. Documentation: https://github.com/arran
 -- github-sources.txt --
 arran4/pull-packager
 arran4/mvcommon
+arran4/flutter_google_datastore
+arran4/mlocate_explorer
+arran4/lemmy_notify
+arran4/send_to_linkwarden
