@@ -1,34 +1,34 @@
 cask "rntocase" do
-  version "0.3.4"
+  version "0.3.5"
   name "rntocase"
   desc "Some utilities to rename files, to upper, lower, title, camel, kebab, darwin case and many more"
   homepage "https://github.com/arran4/rntocase"
 
   on_macos do
     on_intel do
-      url "https://github.com/arran4/rntocase/releases/download/v0.3.4/rntocase_0.3.4_darwin_amd64.tar.gz"
-      sha256 "b193255da2f19a3303973f93f617b144ab350af0e7540041d3c2bac499907514"
+      url "https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_darwin_amd64.tar.gz"
+      sha256 "b52e75c441bd7ec3f97388b7d27f7f7660567584b53c5058118a8f1a19651b39"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/arran4/rntocase/releases/download/v0.3.4/rntocase_0.3.4_darwin_arm64.tar.gz"
-      sha256 "de8693a15e71ced81c4fba4c9b597e7976e77c6e3210af955d831f256728012e"
+      url "https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_darwin_arm64.tar.gz"
+      sha256 "65561656c8fe7c43066fcb1cd11dea4ca7011c082bac695e27ba310594a12eb4"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/arran4/rntocase/releases/download/v0.3.4/rntocase_0.3.4_linux_amd64.tar.gz"
-      sha256 "5785bd0b685698d6162c636d0cddbc0bd3274285c5b3a751e4bc398d029d337d"
+      url "https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_linux_amd64.tar.gz"
+      sha256 "22825c79c432ab0caa80fe768fcad8a44615ce3672630ef9851a51f7b83191bf"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/arran4/rntocase/releases/download/v0.3.4/rntocase_0.3.4_linux_arm64.tar.gz"
-      sha256 "109b00e6ffd15c5212c55d5f562388d2b77ef936c188a191d91895516acf7bf3"
+      url "https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_linux_arm64.tar.gz"
+      sha256 "97eb55f28bcca519b02bf03bce3272d3e720ebe0b7fafe0f24e96a893d56dfaf"
     end
   end
 
