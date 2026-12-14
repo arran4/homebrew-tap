@@ -1,34 +1,34 @@
 cask "header" do
-  version "0.0.8"
+  version "0.0.9"
   name "header"
   desc "Go CLI and library for extracting, validating, editing and visualizing website metadata, including Open Graph, Twitter Cards, JSON-LD and App Links."
   homepage "https://arran4.github.io/header/"
 
   on_macos do
     on_intel do
-      url "https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_darwin_amd64.tar.gz"
-      sha256 "b0f382b66aa2121e4b09ea257f06376ee27e22b4af7a533c8977ed7407e8bf67"
+      url "https://github.com/arran4/header/releases/download/v0.0.9/header_0.0.9_darwin_amd64.tar.gz"
+      sha256 "80cb3a885f12aada31a68aad589f5840936943ee69b0ce3b5cbd360e652d0719"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_darwin_arm64.tar.gz"
-      sha256 "6528ace186361b94838a58a5f022a2d37ce91d6624ee5f05fbbb7928031cf0eb"
+      url "https://github.com/arran4/header/releases/download/v0.0.9/header_0.0.9_darwin_arm64.tar.gz"
+      sha256 "c0fd720f3f8748737fde87964caf663ebe48b77f5d27a9e5cf6097a40e4c6be8"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_linux_amd64.tar.gz"
-      sha256 "158aa02653a54be5e21d0019b1038bca67b8e1378c4f1ef8a5146493b9557792"
+      url "https://github.com/arran4/header/releases/download/v0.0.9/header_0.0.9_linux_amd64.tar.gz"
+      sha256 "c45a6f0b1ca0215c0277d81d763db4253c68832ac479c87fe97cd82ece22e9c4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_linux_arm64.tar.gz"
-      sha256 "0850a3e0f7e54c71482bf93637713448d3cb89fa5bfc21fdfc0fbbd5f0d0a004"
+      url "https://github.com/arran4/header/releases/download/v0.0.9/header_0.0.9_linux_arm64.tar.gz"
+      sha256 "80c2438961c8cf580ac7e63bf2ee842048b74db7238e00b2b66dc09ce2607f65"
     end
   end
 

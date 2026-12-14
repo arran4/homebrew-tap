@@ -1,34 +1,34 @@
 cask "mvcommon" do
-  version "1.0.11"
+  version "1.0.12"
   name "mvcommon"
   desc "Tool for moving files into a folder where they have a common prefix"
   homepage "https://github.com/arran4/mvcommon"
 
   on_macos do
     on_intel do
-      url "https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_darwin_amd64.tar.gz"
-      sha256 "0eab9b61ac1af704472c1a11c633fb17bae61eaad279aee676d2cb62bd45e9a8"
+      url "https://github.com/arran4/mvcommon/releases/download/v1.0.12/mvcommon_1.0.12_darwin_amd64.tar.gz"
+      sha256 "9169e301304ce54841ef779ba59d4bed50593d1235970d6065bd4734da2bd004"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_darwin_arm64.tar.gz"
-      sha256 "d56d2d913444df704d5a813a0f5481ac8c83f4c4e281348f3bbc421dd5959c2f"
+      url "https://github.com/arran4/mvcommon/releases/download/v1.0.12/mvcommon_1.0.12_darwin_arm64.tar.gz"
+      sha256 "45c46fd411a773f38ccda867b18448bdcc8f0b7cb17de594d6602aa49c03c7c4"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_linux_amd64.tar.gz"
-      sha256 "e0b3b3eb290791f2f4f4e706fdbd6c8575ee87319ed9821fc8ec5f24bec5fcd5"
+      url "https://github.com/arran4/mvcommon/releases/download/v1.0.12/mvcommon_1.0.12_linux_amd64.tar.gz"
+      sha256 "173a31b76da9768e3c1a2b3e7765b97a747ff607f3bdc2d546173be4a7e154c9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_linux_arm64.tar.gz"
-      sha256 "f0d682566798c0712f8fc46bcc3e7b31e1d0413e8a94e2024fe947b3c0bb8fca"
+      url "https://github.com/arran4/mvcommon/releases/download/v1.0.12/mvcommon_1.0.12_linux_arm64.tar.gz"
+      sha256 "5959f1cf2e645acc51c4ca3dd1e1d14c7c883f8314a8009e710ec177d8ad4f72"
     end
   end
 
