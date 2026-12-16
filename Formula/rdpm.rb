@@ -1,19 +1,19 @@
 class Rdpm < Formula
   desc "Keyboard-first development project and container launcher"
   homepage "https://github.com/arran4/rdpm"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
   depends_on :linux
   on_linux do
     on_intel do
-      url "https://github.com/arran4/rdpm/releases/download/v0.1.0/rdpm_0.1.0_linux_amd64.tar.gz"
-      sha256 "517c2df59878f6c187c4e8a6eadf4e438e150e2c26f37ab5c2fa176776be52dd"
+      url "https://github.com/arran4/rdpm/releases/download/v0.2.0/rdpm_0.2.0_linux_amd64.tar.gz"
+      sha256 "fcdede6c125b7121c771a8c8578a00b7b5d09aebf4826d290db7ab3fa655afa1"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/arran4/rdpm/releases/download/v0.1.0/rdpm_0.1.0_linux_arm64.tar.gz"
-      sha256 "bd386eeda329d2edc87a57c22cd2cd1f1ce000adf197cf26ad69173bf5919ba8"
+      url "https://github.com/arran4/rdpm/releases/download/v0.2.0/rdpm_0.2.0_linux_arm64.tar.gz"
+      sha256 "6671e5af3befc71fa5c0b166bca7c5e77e06b5e6f2ad6c39ebbb3e907b2b4a40"
     end
   end
   depends_on "git"
