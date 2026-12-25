@@ -1,34 +1,34 @@
 cask "pull-packager" do
-  version "0.1.15"
+  version "0.1.17"
   name "pull-packager"
   desc "Release and pull package definitions"
   homepage "https://arran4.github.io/pull-packager/"
 
   on_macos do
     on_intel do
-      url "https://github.com/arran4/pull-packager/releases/download/v0.1.15/pull-packager_0.1.15_darwin_amd64.tar.gz"
-      sha256 "2d03cebe4b9507fa8b79a36975995fbf9868e0f4abb7e1447cfa95afe7384349"
+      url "https://github.com/arran4/pull-packager/releases/download/v0.1.17/pull-packager_0.1.17_darwin_amd64.tar.gz"
+      sha256 "494d0e9fc5c3442368388123659ef20742c05257a3d7320c1f91cd321900055b"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/arran4/pull-packager/releases/download/v0.1.15/pull-packager_0.1.15_darwin_arm64.tar.gz"
-      sha256 "172f1953b8c8e565bdfa0c7e66be89009bd5d56079663f0f68d03e4527db2e63"
+      url "https://github.com/arran4/pull-packager/releases/download/v0.1.17/pull-packager_0.1.17_darwin_arm64.tar.gz"
+      sha256 "6bc5cfef803c692ef8570066b52708196f0d8e4adbcddaae5ab4f3956d2f2363"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/arran4/pull-packager/releases/download/v0.1.15/pull-packager_0.1.15_linux_amd64.tar.gz"
-      sha256 "9770af84f7b069c0f763f6a3ef34ab6585bb56efb1d475a2819c1be68feb9a62"
+      url "https://github.com/arran4/pull-packager/releases/download/v0.1.17/pull-packager_0.1.17_linux_amd64.tar.gz"
+      sha256 "34f11ed18e8dbbf406c70b8b490ea2f31b93725c218f0a3744403749ce2a9994"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/arran4/pull-packager/releases/download/v0.1.15/pull-packager_0.1.15_linux_arm64.tar.gz"
-      sha256 "76cb5111145a0be795e3b92ebf0ebd95275a310fbfcaa858b198a1aa08444796"
+      url "https://github.com/arran4/pull-packager/releases/download/v0.1.17/pull-packager_0.1.17_linux_arm64.tar.gz"
+      sha256 "4018df6c89673d585a72ebd280799ff80dc5cc2b9b72137402a84f55fb52a80b"
     end
   end
 
