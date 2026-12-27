@@ -32,6 +32,7 @@ jobs:
           name: candidate
           path: candidate/
           if-no-files-found: error
+          retention-days: 1
   smoke:
     needs: pull
     runs-on: ubuntu-latest
