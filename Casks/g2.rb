@@ -1,34 +1,34 @@
 cask "g2" do
-  version "0.0.116"
+  version "0.0.117"
   name "g2"
   desc "g2 Gentoo Tools"
   homepage "https://arran4.github.io/g2/"
 
   on_macos do
     on_intel do
-      url "https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_darwin_amd64.tar.gz"
-      sha256 "ba818c1ec9d792b3551e21a4c1f7d4f0007d885131d6f882986f3918428eb034"
+      url "https://github.com/arran4/g2/releases/download/v0.0.117/g2_0.0.117_darwin_amd64.tar.gz"
+      sha256 "64d9a91117cfc0c539e9fc5566edc550fcc33e7c2a24eb96c6c30cba95c07a2e"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_darwin_arm64.tar.gz"
-      sha256 "634b0cc39f0952f4dc7795b69ac3c5621495c05c128cad088cfb91c81bfd083a"
+      url "https://github.com/arran4/g2/releases/download/v0.0.117/g2_0.0.117_darwin_arm64.tar.gz"
+      sha256 "91a7919670242c9f1b24bcca2cd44a1309443731cfafd1f2085bf6fdc606a1df"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_linux_amd64.tar.gz"
-      sha256 "0e7522e1180fce43f31d2619cdcea7f1eef2118f93196079d431b42ec09583e6"
+      url "https://github.com/arran4/g2/releases/download/v0.0.117/g2_0.0.117_linux_amd64.tar.gz"
+      sha256 "53c66a8285879a0789b0b18d8f1b4c5914b18288896c883e371d7014a4f45374"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_linux_arm64.tar.gz"
-      sha256 "b5f5f37b62564a70b9b3def9caab7c53bac223c2c108f44d72d4395c6b8bc0ff"
+      url "https://github.com/arran4/g2/releases/download/v0.0.117/g2_0.0.117_linux_arm64.tar.gz"
+      sha256 "7a9e25dd5761466b57a91c85767fd4a39c400346af674cb688e6bc633460356a"
     end
   end
 
